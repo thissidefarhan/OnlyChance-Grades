@@ -1,5 +1,42 @@
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Logs
 *.log
+
+# Build files
+dist/
+build/
+coverage/
+
+# Temporary installers and testing scripts
+OnlyChance-*.cjs
+Restore-OnlyChance.cjs
+
+# Private database files
+database/test.sql
+*roster*.sql
+*.dump
+*.backup
+
+# Backup files
+*.bak
+OnlyChance-backups/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+
+# Old frontend backups
+frontend/onlychance-backup-*/
+
+# Temporary testing files containing local configuration
+backend/testEmail.js

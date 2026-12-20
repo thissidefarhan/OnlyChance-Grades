@@ -1,0 +1,69 @@
+.ocd{display:grid;grid-template-columns:175px minmax(0,1fr);gap:clamp(18px,3vw,45px);width:min(94%,1370px);margin:30px auto;font-size:14px;font-variant-numeric:tabular-nums;--oc-soft:color-mix(in srgb,var(--b) 9%,var(--card));--oc-fill:linear-gradient(100deg,#5358e7,#8763ef)}
+.ocd.slim{grid-template-columns:48px minmax(0,1fr)}
+.ocd aside{position:sticky;top:22px;align-self:start;display:grid;gap:6px;min-width:0}
+.ocd aside button,.oc-controls,.oc-link,.oc-icon,.oc-legend,.ocd summary,.oc-row,.oc-avatar{display:flex;gap:10px;align-items:center}
+.ocd aside button{padding:13px;border-radius:10px;color:var(--mute);text-align:left;white-space:nowrap}
+.ocd aside button:hover,.ocd aside button[aria-current]{color:var(--a);background:var(--oc-soft)}
+.ocd aside .oc-fold{font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.ocd.slim aside span{display:none}
+.oc-body,.oc-box{min-width:0}
+.oc-row{justify-content:space-between;flex-wrap:wrap}
+.ocd h2{font-size:clamp(25px,2.3vw,34px);line-height:1.25;margin-top:5px;letter-spacing:-.04em}
+.ocd h3{font-size:17px;letter-spacing:-.35px}
+.ocd p,.oc-sub,.oc-legend,.ocd th,.ocd dt{font-size:13px;color:var(--mute)}
+.ocd .primary{padding:11px 16px;gap:8px}
+.oc-icon,.oc-avatar{background:var(--card);border:1px solid var(--line);padding:12px;justify-content:center;border-radius:11px}
+.oc-avatar{border-radius:50%;background:var(--oc-fill);color:white;font-weight:bold}
+.oc-cards,.oc-split{display:grid;gap:16px;margin-top:20px}
+.oc-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.oc-box,.oc-cards button{border:1px solid var(--line);background:var(--card);border-radius:17px;box-shadow:0 5px 20px color-mix(in srgb,var(--shadow) 45%,transparent);padding:22px}
+.oc-cards button{text-align:left;font-size:13px;font-weight:400;color:var(--mute);padding:18px 20px}
+.oc-cards button strong,.oc-cards b{font-size:15px;color:var(--fg)}
+.oc-cards button[aria-pressed=true]{background:linear-gradient(115deg,#484ac9,#6742cd);border-color:transparent;color:#f0edff;--fg:white;--line:#ffffff40;--oc-fill:white}
+.oc-cards button:hover{border-color:var(--a)}
+.oc-cards button .oc-row:nth-child(2){margin-top:10px}
+.oc-cards b,.oc-ring b{font-size:30px;letter-spacing:-1px}
+.oc-cards small,.oc-ring small,.oc-bars small{background:none;padding:0;color:inherit;letter-spacing:0;font-size:14px;font-weight:400}
+.oc-track{display:block;background:var(--line);height:6px;border-radius:12px;overflow:hidden}
+.oc-track i{display:block;background:var(--oc-fill);height:100%;border-radius:12px}
+.oc-cards .oc-track{margin:9px 0 12px}
+.oc-split{grid-template-columns:minmax(0,2fr) minmax(230px,1fr)}
+.oc-body>.oc-box{margin-top:20px}
+.oc-legend{gap:6px;font-size:12px}
+.oc-legend i{width:10px;height:10px;border-radius:3px;background:var(--b)}
+.oc-legend i+i,.oc-track.avg i{background:var(--grey)}
+.oc-bars{display:grid;gap:17px;margin:22px 0}
+.oc-bars>div{display:grid;grid-template-columns:60px 1fr 66px;align-items:center;gap:10px;font-size:13px}
+.oc-bars span{text-align:right}
+.oc-bars .oc-track{height:10px}
+.oc-bars .avg{margin-top:5px;height:6px}
+.oc-bars small{display:block;font-size:11px;color:var(--mute)}
+.oc-progress{text-align:center}
+.oc-progress h3{text-align:left}
+.oc-ring{display:grid;place-items:center;margin:16px auto;width:138px;aspect-ratio:1;background:conic-gradient(from 225deg,#5553eb,#9e83ff var(--amount),var(--line) var(--amount));border-radius:50%;padding:10px}
+.oc-ring>div{background:var(--card);height:100%;width:100%;border-radius:50%;display:grid;align-content:center;font-size:12px;color:var(--mute)}
+.oc-ring b{color:var(--fg)}
+.oc-link{color:var(--a);font-size:13px;padding:4px 0;gap:5px}
+.oc-progress .oc-link{margin:auto}
+.ocd p:last-child{margin-bottom:0}
+.oc-scroll{overflow-x:auto;margin-top:14px}
+.ocd table{white-space:nowrap;font-size:13px}
+.ocd td,.ocd th{padding:13px 14px 13px 0}
+.ocd td:last-child,.ocd th:last-child{padding-right:0}
+.ocd th{font-weight:500}
+.ocd td .oc-track{width:75px;height:4px;margin:4px 0}
+.ocd summary{padding:10px 0;color:var(--a);font-size:13px}
+.ocd details{border:0}
+.oc-trend,.oc-edit{padding:13px 0;border-bottom:1px solid var(--line)}
+.oc-trend b{min-width:80px;text-align:right}
+.oc-trend strong{min-width:60px}
+.ocd dd{margin:0;overflow-wrap:anywhere}
+.oc-edit{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;align-items:center}
+.oc-edit input{margin-top:3px;padding:9px}
+.oc-edit label{font-size:12px;color:var(--mute)}
+.oc-edit input{color:var(--fg)}
+.ocd form .oc-controls{margin-top:20px}
+.ocd button:disabled{cursor:default}
+@media(max-width:1100px){.ocd,.ocd.slim{grid-template-columns:48px minmax(0,1fr);gap:14px}.ocd:not(.slim) aside span{display:none}.ocd .oc-fold{display:none}.oc-cards button,.oc-box{padding:16px}.oc-cards,.oc-split{gap:10px}}
+@media(max-width:820px){.ocd,.ocd.slim{display:block;margin:12px auto;width:94%}.ocd aside{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:20px}.ocd aside button{padding:9px 2px;justify-content:center;gap:6px;font-size:12px}.ocd.slim aside span,.ocd:not(.slim) aside span{display:inline}.oc-split{grid-template-columns:1fr}.oc-progress h3{text-align:center}.oc-cards button{padding:12px}.oc-cards .oc-row{gap:4px}.oc-cards b{font-size:24px}.ocd .oc-row{gap:8px}.ocd aside .oc-fold{display:none}}
+@media(max-width:580px){.ocd aside button{flex-direction:column}.ocd .primary{padding:10px;font-size:13px}.oc-controls{gap:5px}.oc-icon{padding:10px}.oc-cards{gap:7px}.oc-cards button{padding:12px 9px;font-size:11px;border-radius:12px}.oc-cards button strong{font-size:13px}.oc-cards .oc-row{display:grid;gap:1px}.oc-cards b{font-size:20px}.oc-cards small{font-size:11px}.oc-cards .oc-track{margin:9px 0}.oc-edit{gap:7px;grid-template-columns:1fr 1fr 1fr}.ocd .oc-trend{font-size:12px}.ocd .tabs button{padding:7px 10px}.ocd h2{font-size:22px}.ocd .oc-sub{font-size:11px}.ocd .oc-bars>div{grid-template-columns:52px 1fr 57px;gap:6px}.oc-box{padding:15px}.ocd .oc-scroll{border-right:1px solid var(--line)}.ocd td:first-child,.ocd th:first-child{position:sticky;left:0;background:var(--card);padding-right:9px}}
