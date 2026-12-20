@@ -1,3 +1,4 @@
+import {Top12, ShareRank} from "./Top12";
 import ocGradingLogo from "./oc-grading.webp";
 import "./oc-auth.css";
 import { useState, useEffect } from "react";
@@ -297,7 +298,7 @@ function Dashboard({session}){
           <div className="oc-controls"><button className="primary" disabled={busy||!dirty}>Save marks</button><button disabled={busy||!dirty} type="button" onClick={()=>{edit({});say("")}}>Discard edits</button></div>
           <p role="status">{msg}</p></form>}
         {page===3&&<section className="oc-box"><div className="oc-controls"><span className="oc-avatar">{initials}</span><h3>{name}</h3></div>
-          <dl>{[["Roll number",roll||"—"],["College email",student.email||(roll?roll+"@nitt.edu":"—")],["Programme","MCA · Semester 1"],["Section",student.section],["Python & DLCO","Section "+student.section],["Maths, DSA & OS","Sections A + B"]].map(([field,v])=><div className="oc-row oc-trend" key={field}><dt>{field}</dt><dd>{v}</dd></div>)}</dl></section>}
+          <dl>{[["Roll number",roll||"—"],["College email",student.email||(roll?roll+"@nitt.edu":"—")],["Programme","MCA · Semester 1"],["Section",student.section],["Python & DLCO","Section "+student.section],["Maths, DSA & OS","Sections A + B"]].map(([field,v])=><div className="oc-row oc-trend" key={field}><dt>{field}</dt><dd>{v}</dd></div>)}</dl><ShareRank request={request} token={session.token}/></section>}
       </>}
     </div>
   </main>;
@@ -311,7 +312,7 @@ export default function App(){
   const theme=light?"dark":"light";
   return <><div inert={modal?true:undefined}>
   <header><nav><a className="brand" style={{minWidth:0}} href="#"><img src={ocGradingLogo} alt="OnlyChance Grading" style={{display:"block",width:"min(226px, 48vw)",maxWidth:"100%",height:"auto"}} /></a>
-    {!session && <div className="links"><a href="#preview">Preview</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>}
+    {!session && <div className="links"><a href="#top12">Top 12</a><a href="#preview">Preview</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>}
     <div className="row"><button className="theme" aria-label={"Switch to "+theme+" mode"} title={"Switch to "+theme+" mode"} onClick={()=>toggle(!light)}>{light?"☾":"☼"}</button>
     <button className="outline" onClick={()=>session?login(null):open("login")}>{session?"Log out":"Log in"}</button></div>
   </nav></header>
@@ -321,6 +322,7 @@ export default function App(){
     <p>Compare your CT scores with classmates and estimate your GPA before results arrive.</p>
     <div className="row actions"><button className="primary" onClick={()=>open("login")}>Get started <span>→</span></button>
     <a className="outline" href="#how">How it works</a></div></section>
+    <Top12 request={request} login={()=>open("login")}/>
     <Overview/>
     <section className="section" id="how"><h2>How it works</h2><div className="steps">
       <article><h3>Verify your email</h3><p>Enter your roll number and confirm the code sent to your @nitt.edu inbox.</p></article>
@@ -332,7 +334,7 @@ export default function App(){
       ["Is this my official SGPA?","No. This student project estimates GPA from theory CT marks only. It makes no assumptions about lab exams, assignments or FAT. The grade thresholds have yet to be validated against official results."],
       ["Who am I compared with?","The current model compares Python and DLCO within your section. Maths, DSA and OS combine both sections. Comparisons use only submitted marks, so the results may differ from the full class."],
       ["Why is a grade missing?","The model needs your marks, at least 10 participants, at least 20% coverage and scores that vary. Unresolved S/A ties are excluded from GPA. Missing grades never count as zero."],
-      ["Can classmates see my marks?","The student dashboard displays your own scores and group statistics. It does not list classmates’ names or individual marks. The backend stores submissions against student accounts."]
+      ["Can classmates see my marks?","The student dashboard displays your own scores and group statistics. It does not list classmates’ names or individual marks. The backend stores submissions against student accounts. Public Top 12 is optional. If enabled, your full roll number and estimated GPA may be visible to anyone."]
     ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
   </main>}
   <footer>OnlyChance-Grades · Independent student project · Unofficial CT-based estimates</footer></div>

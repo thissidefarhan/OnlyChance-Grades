@@ -1,0 +1,34 @@
+.panel.oc-top{width:min(94%,880px);margin:38px auto 56px;padding:clamp(16px,4vw,38px);text-align:left;scroll-margin-top:20px}
+.ot-head,.ot-foot,.ot-mist>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ot-head,.ot-foot{flex-wrap:wrap}
+.ot-batch{color:var(--a);font-size:11px;letter-spacing:2px;font-weight:750}
+.oc-top h2{font-size:clamp(23px,4vw,33px);letter-spacing:-1px;margin:5px 0;line-height:1.2}
+.oc-top h2 span{color:var(--a)}
+.oc-top p,.ot-foot,.ot-empty{font-size:14px;line-height:1.6;color:var(--mute)}
+.oc-top p{margin:8px 0 22px}
+.oc-top table{font:500 16px/1.3 "Segoe UI",sans-serif;table-layout:fixed;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.oc-top th,.oc-top td{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.oc-top th{color:var(--mute);font-size:13px;background:var(--bg)}
+.oc-top :is(td,th):first-child{text-align:center;width:18%}
+.oc-top :is(td,th):last-child{text-align:right;padding-right:4%;width:36%}
+.oc-top td:last-child{color:var(--a);font-weight:750}
+.oc-top td b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:14px;color:var(--mute)}
+.oc-top b[data-place="1"]{color:#854800;background:#ffedb0}
+.oc-top b[data-place="2"]{color:#414e69;background:#e1e8f6}
+.oc-top b[data-place="3"]{color:#924221;background:#ffdfcd}
+.ot-mist{height:114px;overflow:hidden;mask-image:linear-gradient(#000,transparent);pointer-events:none}
+.ot-mist>div{height:46px;padding:0 4% 0 7%;filter:blur(4px);border-bottom:1px solid var(--line)}
+.ot-mist i{height:12px;width:24px;border-radius:8px;background:var(--mute);opacity:.55}
+.ot-mist i:nth-child(2){width:25%;margin-right:auto;margin-left:9%}
+.ot-mist i:last-child{width:10%;background:var(--a)}
+.ot-foot{margin-top:20px;font-size:13px}
+.ot-foot span{flex:1 1 275px}
+.ot-empty{text-align:center;background:var(--bg);border-radius:14px;padding:30px 14px}
+.ot-empty strong{display:block;color:var(--fg);font-size:18px;margin-bottom:6px}
+.oc-share{border-top:1px solid var(--line);padding-top:22px}
+.oc-share button{display:flex;align-items:center;gap:12px;color:var(--fg)}
+.oc-share i{padding:4px;width:44px;background:var(--mute);border-radius:22px}
+.oc-share i:after{display:block;content:"";width:16px;height:16px;border-radius:50%;background:white}
+.oc-share [aria-checked=true] i{background:#5749d8}
+.oc-share [aria-checked=true] i:after{margin-left:auto}
+@media(max-width:520px){.oc-top table{font-size:14px}.oc-top th{font-size:11px}.ot-foot button{width:100%}}

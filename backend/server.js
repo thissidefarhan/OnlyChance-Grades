@@ -25,6 +25,7 @@ app.use("/api", rateLimit({
 }));
 app.use(express.json({ limit: "16kb" }));
 
+app.use("/api/top12", require("./routes/top12"));
 app.use("/api/auth", authRoutes);
 app.use("/api/marks", marksRoutes);
 app.use("/api/analytics", analyticsRoutes);
