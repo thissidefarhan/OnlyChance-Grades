@@ -43,7 +43,7 @@ const query=`WITH scores AS (
                 JOIN assessments a
                     ON m.assessment_id = a.assessment_id
 
-                WHERE a.assessment_name IN ('CT1', 'CT2')
+                WHERE a.assessment_name IN ('CT1', 'CT2') AND m.obtained_marks IS NOT NULL
 
                 UNION ALL
 
@@ -61,7 +61,7 @@ const query=`WITH scores AS (
                 JOIN assessments a
                     ON m.assessment_id = a.assessment_id
 
-                WHERE a.assessment_name IN ('CT1', 'CT2')
+                WHERE a.assessment_name IN ('CT1', 'CT2') AND m.obtained_marks IS NOT NULL
 
                 GROUP BY e.student_id, e.group_id
 
@@ -100,6 +100,19 @@ const query=`WITH scores AS (
                 FROM scores
             )
 
+            , maths_ready AS (
+                SELECT EXISTS (
+                    SELECT 1 FROM ranked_scores r
+                    JOIN grading_groups g ON g.group_id=r.group_id
+                    JOIN course_offerings o ON o.offering_id=g.offering_id
+                    JOIN courses c ON c.course_id=o.course_id
+                    JOIN students st ON st.student_id=r.student_id AND st.batch_id=o.batch_id
+                    WHERE c.course_code='CA713' AND o.semester=1 AND g.group_name='AB'
+                      AND st.roll_number::text LIKE '205126%' AND r.exam='Combined'
+                      AND r.std_dev>0 AND r.participants>=10
+                      AND r.participants*5 >= (SELECT COUNT(*) FROM student_roster sr WHERE sr.batch_id=o.batch_id)
+                ) AS ready
+            ), shared AS (
             SELECT s.roll_number,
                 c.course_code,
                 co.credits,
@@ -149,10 +162,14 @@ const query=`WITH scores AS (
             AND co.semester = 1
             AND c.course_type = 'theory'
 
-            ORDER BY c.course_code, exams.exam`;
-function leaderboard(rows){
+            )
+            SELECT maths_ready.ready, shared.* FROM maths_ready LEFT JOIN shared ON TRUE
+            ORDER BY shared.course_code`;
+function leaderboard(rows, includeMaths=true){
+ const required=includeMaths?'CA711,CA713,CA715,CA717,CA719':'CA711,CA715,CA717,CA719';
  const students=new Map();
  for(const row of rows){
+    if(!includeMaths && row.course_code==='CA713')continue;
     const roll=String(row.roll_number);
     if(!/^205126\d{3}$/.test(roll))continue;
     if(!students.has(roll))students.set(roll,[]);
@@ -192,14 +209,20 @@ function leaderboard(rows){
  }
  const board=[];
  for(const [rollNumber,subjects] of students){
-    if(subjects.length!==5||subjects.map(x=>x.courseCode).sort().join(',')!=='CA711,CA713,CA715,CA717,CA719')continue;
+    if(subjects.map(x=>x.courseCode).sort().join(',')!==required)continue;
     const g=calculateGPA(subjects);
-    if(Number(g.predictedSubjects)!==5||g.estimatedGPA==null)continue;
+    if(Number(g.predictedSubjects)!==subjects.length||g.estimatedGPA==null)continue;
     const estimate=Number(g.estimatedGPA);
     if(Number.isFinite(estimate)&&estimate>=0&&estimate<=10)board.push({rollNumber,estimate:Number(estimate.toFixed(2))});
  }
  return board.sort((a,b)=>b.estimate-a.estimate||a.rollNumber.localeCompare(b.rollNumber)).slice(0,12);
 }
+// Keep the original five-subject endpoint for older, already-open pages.
+router.get('/standings',handle(async(req,res)=>{
+ const {rows}=await pool.query(query);
+ const includeMaths=rows[0]?.ready===true;
+ res.json({provisional:!includeMaths,rows:leaderboard(rows,includeMaths)});
+}));
 router.get('/',handle(async(req,res)=>{
  const result=await pool.query(query);
  res.json(leaderboard(result.rows));
