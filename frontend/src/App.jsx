@@ -3,6 +3,7 @@ import ocGradingLogo from "./oc-grading.webp";
 import "./oc-auth.css";
 import { useState, useEffect } from "react";
 import "./onlychance.css";
+import "./oc-footer.css";
 
 const api = import.meta.env.PROD ? "https://onlychance-grades.onrender.com/api/" : "http://127.0.0.1:5000/api/";
 async function request(route, token, body, method = body ? "POST" : "GET") {
@@ -337,6 +338,21 @@ export default function App(){
       ["Can classmates see my marks?","The student dashboard displays your own scores and group statistics. It does not list classmates’ names or individual marks. The backend stores submissions against student accounts. Public Top 12 is optional. If enabled, your full roll number and estimated GPA may be visible to anyone."]
     ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
   </main>}
-  <footer>OnlyChance-Grades · Independent student project · Unofficial CT-based estimates · <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"inherit",textDecoration:"underline"}}>Privacy policy</a></footer></div>
+  <footer className="oc-credit">
+    <div className="oc-byline">Designed &amp; Developed by <strong>Farhan Khan</strong></div>
+    <div>MCA 2026 · NIT Trichy</div>
+    <div className="oc-profiles">
+      <a href="https://github.com/thissidefarhan" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.77.11 3.06.73.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.15v3.16c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/thissidefarhan/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM5.8 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM4.2 9.2V20h3.2V9.2Zm5.5 0V20h3.2v-5.4c0-1.5.3-2.8 2.1-2.8s1.8 1.6 1.8 2.9V20H20v-6c0-2.9-.6-5.1-4-5.1-1.5 0-2.6.8-3.1 1.7h-.1V9.2Z"/></svg>
+        LinkedIn
+      </a>
+      <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+    </div>
+    <div className="oc-disclaimer">© 2026 OnlyChance Grades · Independent student project · Unofficial CT-based estimates</div>
+  </footer></div>
   {modal&&<Auth start={modal} close={()=>open(null)} success={s=>{login(s);open(null);window.scrollTo(0,0)}}/>}</>;
 }
