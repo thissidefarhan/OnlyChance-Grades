@@ -4,7 +4,7 @@ import "./oc-auth.css";
 import { useState, useEffect } from "react";
 import "./onlychance.css";
 
-const api = "http://127.0.0.1:5000/api/";
+const api = import.meta.env.PROD ? "https://onlychance-grades.onrender.com/api/" : "http://127.0.0.1:5000/api/";
 async function request(route, token, body, method = body ? "POST" : "GET") {
   let response;
   try {
@@ -13,7 +13,7 @@ async function request(route, token, body, method = body ? "POST" : "GET") {
         ...(body && { "Content-Type": "application/json" }) },
       body: body ? JSON.stringify(body) : undefined
     });
-  } catch { throw Error("Cannot reach the API. Check http://127.0.0.1:5000 and use http://localhost:5173 for this page."); }
+  } catch { throw Error("Cannot reach the server. Please wait a moment and try again."); }
   const data = await response.json();
   if (!response.ok) throw Error(data.message || "Please try again.");
   return data;
@@ -337,6 +337,6 @@ export default function App(){
       ["Can classmates see my marks?","The student dashboard displays your own scores and group statistics. It does not list classmates’ names or individual marks. The backend stores submissions against student accounts. Public Top 12 is optional. If enabled, your full roll number and estimated GPA may be visible to anyone."]
     ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
   </main>}
-  <footer>OnlyChance-Grades · Independent student project · Unofficial CT-based estimates</footer></div>
+  <footer>OnlyChance-Grades · Independent student project · Unofficial CT-based estimates · <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"inherit",textDecoration:"underline"}}>Privacy policy</a></footer></div>
   {modal&&<Auth start={modal} close={()=>open(null)} success={s=>{login(s);open(null);window.scrollTo(0,0)}}/>}</>;
 }
