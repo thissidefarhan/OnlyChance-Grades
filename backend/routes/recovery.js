@@ -4,7 +4,7 @@ const {rateLimit} = require('express-rate-limit');
 const crypto = require('node:crypto');
 const bcrypt = require('bcryptjs');
 const pool = require('../db');
-const transport = require('../mailer');
+const transport = require('../otpMailer');
 const router = express.Router();
 const pending = new Map();
 const validRoll = roll => typeof roll==='string' && /^[0-9]{9}$/.test(roll);

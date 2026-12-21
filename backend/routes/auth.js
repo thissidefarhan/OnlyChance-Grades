@@ -5,7 +5,7 @@ const { rateLimit } = require("express-rate-limit");
 const express = require("express");
 const crypto = require("crypto");
 const pool = require("../db");
-const transporter = require("../mailer");
+const transporter = require('../otpMailer');
 const router = express.Router();
 router.use(require("./recovery"));
 const bcrypt = require("bcryptjs");
