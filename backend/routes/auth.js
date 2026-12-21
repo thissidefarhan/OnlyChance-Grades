@@ -252,6 +252,9 @@ router.post("/register", async (req, res) => {
 
         const passwordHash = await bcrypt.hash(password, 12);
 
+        // Older clients without a visible sharing choice stay private.
+        const share = req.body.publicTop12 === true;
+        if (share) await require("./top12").ensureSharingTable();
         client = await pool.connect();
 
         await client.query("BEGIN");
@@ -347,6 +350,12 @@ router.post("/register", async (req, res) => {
             throw new Error("Unexpected enrollment count");
         }
 
+        if (share) {
+            await client.query(
+                "INSERT INTO oc_public_top12 (student_id) VALUES ($1) ON CONFLICT DO NOTHING",
+                [studentId]
+            );
+        }
         await client.query("COMMIT");
 
         return res.status(201).json({

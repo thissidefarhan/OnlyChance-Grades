@@ -43,9 +43,9 @@ export function Top12({request,login}){
  return <section className="panel oc-top" id="top12" aria-labelledby="top-title">
  <div className="ot-head"><div><div className="ot-batch">MCA 2026 · SEMESTER 1</div><h2 id="top-title">{provisional?"Provisional Top 12":"Top 12"} <span>{provisional?"— Excluding Maths":"by estimated GPA"}</span></h2></div>
  <small>{Array.isArray(rows)?"Updates every minute":"CT1 + CT2"}</small></div>
- <p>{provisional?"Estimated GPA uses both CTs in Python, DLCO, DSA and OS. Maths joins once enough students submit both scores and the totals vary.":board?"Based on both CTs in all five theory subjects.":""} Only students who choose to share appear here. Official CGPA may differ.</p>
+ <p>{provisional?"Estimated GPA uses both CTs in Python, DLCO, DSA and OS. Maths joins once enough students submit both scores and the totals vary.":board?"Based on both CTs in all five theory subjects.":""} Only accounts with sharing enabled appear here. Official CGPA may differ.</p>
  {rows===null?<p role="status">Loading rankings…</p>:rows===false?<p role="status">Rankings are unavailable. <button onClick={()=>refresh(retry+1)}>Retry</button></p>:rows.length===0?
- <div className="ot-empty"><strong>No eligible scores shared yet</strong><div>Turn on Public Top 12 in your profile. You need {provisional?"four estimates, excluding Maths":"all five theory estimates"} to qualify.</div></div>:
+ <div className="ot-empty"><strong>No eligible scores shared yet</strong><div>Manage Public Top 12 in Profile. You need {provisional?"four estimates, excluding Maths":"all five theory estimates"} to qualify.</div></div>:
  <><table><thead><tr><th>Rank</th><th>Roll number</th><th>Est. GPA / 10</th></tr></thead>
  <tbody>{rows.map((r,i)=>{
  const rank=rows.findIndex(t=>t.estimate===r.estimate)+1;

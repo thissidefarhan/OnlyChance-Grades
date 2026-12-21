@@ -227,4 +227,5 @@ router.get('/',handle(async(req,res)=>{
  const result=await pool.query(query);
  res.json(leaderboard(result.rows));
 }));
+router.ensureSharingTable = init;
 module.exports=router;

@@ -112,7 +112,7 @@ function Auth({close,success}){
       }else if(password){
         if(pass!==f.get("confirm"))throw Error("Passwords do not match.");
         if(new TextEncoder().encode(pass).length>72)throw Error("Use at most 72 bytes.");
-        const credential=reset?{resetToken:ticket}:{registrationToken:ticket};
+        const credential=reset?{resetToken:ticket}:{registrationToken:ticket, publicTop12:f.has("publicTop12")};
         await request(reset?"auth/reset-password":"auth/register",null,{rollNumber:roll,password:pass,...credential});
         sessionStorage.removeItem(key(reset?"reset":"signup"));go("login");
         say(reset?"Password changed. Log in with your new password.":"Account created. Log in to continue.");
@@ -140,6 +140,15 @@ function Auth({close,success}){
       {password&&<><p>Email verified. Finish within 10 minutes.</p>
         <label>New password · 12+ characters<input required autoFocus type="password" name="password" minLength={12} autoComplete="new-password"/></label>
         <label>Confirm password<input required type="password" name="confirm" minLength={12} autoComplete="new-password"/></label></>}
+      {step==="create"&&<div style={{marginTop:16,padding:14,background:"var(--glow)",borderRadius:12}}>
+        <label style={{display:"flex",alignItems:"flex-start",gap:10,margin:0,cursor:"pointer"}}>
+          <input type="checkbox" name="publicTop12" defaultChecked disabled={busy} style={{appearance:"auto",accentColor:"var(--a)",margin:"3px 0 0",padding:0,width:19,height:19,flexShrink:0}}/>
+          <span><strong>Share on the public Top 12</strong>
+            <span style={{display:"block",fontSize:14,lineHeight:1.5,fontWeight:400,marginTop:4}}>If you qualify, anyone can see your full roll number, rank and estimated GPA. Uncheck to stay private. You can change this in Profile anytime.</span>
+          </span>
+        </label>
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",margin:"8px 0 0 29px",color:"var(--a)",textDecoration:"underline"}}>Privacy policy</a>
+      </div>}
       <p role="status">{msg}</p>
       <button className="primary" disabled={busy}>{busy?"Please wait…":seconds>0&&(step==="forgot"||step==="signup")?"Enter existing OTP":actions[step]}</button>
     </form>
@@ -335,7 +344,7 @@ export default function App(){
       ["Is this my official SGPA?","No. This student project estimates GPA from theory CT marks only. It makes no assumptions about lab exams, assignments or FAT. The grade thresholds have yet to be validated against official results."],
       ["Who am I compared with?","The current model compares Python and DLCO within your section. Maths, DSA and OS combine both sections. Comparisons use only submitted marks, so the results may differ from the full class."],
       ["Why is a grade missing?","The model needs your marks, at least 10 participants, at least 20% coverage and scores that vary. Unresolved S/A ties are excluded from GPA. Missing grades never count as zero."],
-      ["Can classmates see my marks?","The student dashboard displays your own scores and group statistics. It does not list classmates’ names or individual marks. The backend stores submissions against student accounts. Public Top 12 is optional. If enabled, your full roll number and estimated GPA may be visible to anyone."]
+      ["Can classmates see my marks?","The student dashboard displays your own scores and group statistics. It does not list classmates’ names or individual marks. The backend stores submissions against student accounts. Public Top 12 starts on for new accounts. You can uncheck it during signup or turn it off in Profile. If enabled, your full roll number and estimated GPA may be visible to anyone."]
     ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
   </main>}
   <footer className="oc-credit">
